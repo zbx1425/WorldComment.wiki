@@ -1,19 +1,10 @@
 # Server-side Configs
 
-Configuration file is located at `config/world-comment.json`, with its contents like:
+Configuration file is located at `config/world-comment.json`. An example of its contents:
 
 ```json
 {
-  "imageUploadConfig": [
-    "imgloc: chv_WdW_xxxxxxxx;",
-    "lsky: https://example.domain/api/v1/upload: 1|xxxxxxxx;"
-  ],
-  
-  "syncRole": "host",
-  "redisUrl": "redis://localhost:6379",
-  
-  "uplinkUrl": "https://example.domain/teacon2023/subnoteica_uplink.php",
-  "uplinkAuthKey": "xxxxxxxxx"
+  "imageUploadConfig": "smms: xxxxxxxx;"
 }
 ```
 
@@ -37,6 +28,15 @@ All fields are optional, just omit the ones you don't need.
 
 ## (Advanced) Redis Synchronization
 
+```json
+{
+  ...
+
+  "syncRole": "host",
+  "redisUrl": "redis://localhost:6379"
+}
+```
+
 - `syncRole`: For syncing comments between multiple servers over Redis. Created for Teacon 2023 where they have a distributed configuration with lots of servers load-balanced through Bungeecord.
   - `host`: This server is the host, where comments are stored.
   - `subordinate`: This server does not store comments in its save file, but instead syncs them from and to the host.
@@ -44,6 +44,15 @@ All fields are optional, just omit the ones you don't need.
 
 
 ## (Advanced) HTTP Webhook Uplink
+
+```json
+{
+  ...
+  
+  "uplinkUrl": "https://example.domain/teacon2023/subnoteica_uplink.php",
+  "uplinkAuthKey": "xxxxxxxxx"
+}
+```
 
 - `uplinkUrl`: The URL of the uplink script to use for syncing comments to a web server, in a webhook-ish fashion. If `syncRole` is used, each comment would be only sent once by the host server.  
   This is used for syncing comments to a web server, so that they can be displayed on a website.  
