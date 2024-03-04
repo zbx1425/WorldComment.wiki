@@ -19,10 +19,12 @@ All fields are optional, just omit the ones you don't need.
     Uploading to https://smms.app . Sign up an account there to obtain an API key.
   - `imgloc: <API Key>;`  
     Uploading to https://imgloc.com . Sign up an account there to obtain an API key.
-  - `lsky: <API URL>: <API Key>;`  
-    Uploading to a self-hosted Lsky Pro instance (https://github.com/lsky-org/lsky-pro). See their documentation for installation and API key configs.
+  - `lsky: <API URL>?<API Key>;`  
+    Uploading to a self-hosted Lsky Pro instance (https://github.com/lsky-org/lsky-pro). See their documentation for installation and API key configs.  
+    <API URL> should be replaced with something like: `https://xxxxxx.xxx/api/v1/upload`  
+    <API Key> should be replaced with something like: `1|XxxxxxXxxxxxXxx`, being the "token" but without the "Bearer" prefix.
   - I plan to support Imgur but that's not done yet.
-  - I plan to support storing them directly on the server, but that's not done yet.  
+  - Currently storing images directly on the server is not supported.  
     This is due to WorldComment being primarily designed for multi-player servers, and I'm concerned that sending pictures over Minecraft game connection might take too much bandwidth and lag gameplay.
  
 
