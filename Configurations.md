@@ -28,6 +28,15 @@ All fields are optional, just omit the ones you don't need.
     This is due to WorldComment being primarily designed for multi-player servers, and I'm concerned that sending pictures over Minecraft game connection might take too much bandwidth and lag gameplay.
  
 
+## Marker Comment Types Permission
+
+- `allowMarkerUsage`:  
+  By default, WorldComment allows choosing between 4 "feeling" comment types and 4 "marker" comment types.  
+  The later four "marker" comment types are shown regardless of whether the player selected "Hide Comments".
+  - `op`: Only allow operators (players with perm level 3, to be precise) to send marker comments.
+  - `creative`: Only allow players currently in creative mode to send marker comments. This is the default setting.
+  - `all`: Everyone can send marker comments.
+
 ## (Advanced) Redis Synchronization
 
 ```json
