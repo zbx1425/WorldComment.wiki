@@ -4,7 +4,17 @@ Configuration file is located at `config/world-comment.json`. An example of its 
 
 ```json
 {
-  "imageUploadConfig": "smms: xxxxxxxx;"
+  "imageUploadConfig": [
+    {
+      "service": "lsky",
+      "apiUrl": "https://example.com/api/v1/upload",
+      "apiToken": "810|YjsnP1yjSnPIYjsnP1yjSnPIYjsnP1yjSnPI",
+      "albumId": 1919
+    },
+    {
+      "service": "local"
+    }
+  ]
 }
 ```
 
@@ -13,19 +23,26 @@ All fields are optional, just omit the ones you don't need.
 
 ## Setting up Image Hosting
 
-- `imageUploadConfig`: Image upload configuration. **You need to configure this on the server or in your single-player instance in order to be able to attach screenshots to comments.**  
-  A string or an array of strings describing the image hosting services to use. When multiple are specified, they are tried one by one by the client.  
-  - `smms: <API Key>;`  
+- `imageUploadConfig`: Image upload configuration.
+  Optional. A list describing the image hosting services to use.  
+  When multiple entries are specified, they are tried one by one by the client.  
+  If not specified, images will be stored inside your save folder by default.
+  - `"service": "local"`  
+    Store the images directly on the server, into your save folder to be precise.  
+    Sending pictures over Minecraft game connection will take up some bandwidth, but should be usually not a bit deal. Use external hosting when profiling shows this is causing issues.
+  - `"service": "smms"`  
     Uploading to https://smms.app . Sign up an account there to obtain an API key.
-  - `imgloc: <API Key>;`  
-    Uploading to https://imgloc.com . Sign up an account there to obtain an API key.
-  - `lsky: <API URL>?<API Key>;`  
+    - `"apiUrl": ` Base URL of the API. Optional. Defaults to `"https://smms.app/api/v2/upload"`.
+    - `"apiToken": ` Your API key.
+  - `"service": "imgloc"`  
+    ~~Uploading to https://imgloc.com . Sign up an account there to obtain an API key.~~ This hosting provider seems unreliable.
+    - `"apiUrl": ` Base URL of the API. Optional. Defaults to `"https://imgloc.com/api/1/upload"`.
+    - `"apiToken": ` Your API key.
+  - `"service": "lsky"`  
     Uploading to a self-hosted Lsky Pro instance (https://github.com/lsky-org/lsky-pro). See their documentation for installation and API key configs.  
-    \<API URL> should be replaced with something like: `https://xxxxxx.xxx/api/v1/upload`  
-    \<API Key> should be replaced with something like: `1|XxxxxxXxxxxxXxx`, being the "token" but without the "Bearer" prefix.
-  - I plan to support Imgur but that's not done yet.
-  - Currently storing images directly on the server is not supported.  
-    This is due to WorldComment being primarily designed for multi-player servers, and I'm concerned that sending pictures over Minecraft game connection might take too much bandwidth and lag gameplay.
+    - `"apiUrl": ` Base URL of the API, to the `/upload` endpoint. Should be similar to `"https://xxxxxx.xxx/api/v1/upload"`.
+    - `"apiToken": ` Your API key. Should be similar to `"1|XxxxxxXxxxxxXxx"`.
+    - `"albumId": ` The ID of the album to put the image into. Optional.
  
 
 ## Marker Comment Types Permission
