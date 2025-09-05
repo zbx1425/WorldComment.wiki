@@ -1,6 +1,6 @@
 # Use S3-compatible Bucket to Host Image
 
-This will allow exhibiting screenshots on a website.
+Supported since version 0.5.0. This will allow exhibiting screenshots on a website.
 
 Amazon S3, Cloudflare R2, and other S3-compatible services (e.g. OSS, COS) are supported.
 
