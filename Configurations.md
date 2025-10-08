@@ -30,22 +30,22 @@ All fields are optional, just omit the ones you don't need.
   - `"service": "local"`  
     Store the images directly on the server into your save folder.  
     Sending pictures over Minecraft game connection will take up some bandwidth, but should be usually not a bit deal. Use external hosting when profiling shows this is causing issues.
-  - `"service": "s3PreSigned"`
+  - `"service": "s3PreSigned"`  
     See [Image-Hosting: S3](./Image-Hosting:-S3)
   - `"service": "smms"`  
     Uploading to https://smms.app . Sign up an account there to obtain an API key.
-    - `"apiUrl": ` Base URL of the API. Optional. Defaults to `"https://smms.app/api/v2/upload"`.
-    - `"apiToken": ` Your API key.
+    - `"apiUrl"`: Base URL of the API. Optional. Defaults to `"https://smms.app/api/v2/upload"`.
+    - `"apiToken"`: Your API key.
   - `"service": "imgloc"`  
     ~~Uploading to https://imgloc.com . Sign up an account there to obtain an API key.~~ This hosting provider seems unreliable.
-    - `"apiUrl": ` Base URL of the API. Optional. Defaults to `"https://imgloc.com/api/1/upload"`.
-    - `"apiToken": ` Your API key.
+    - `"apiUrl"`: Base URL of the API. Optional. Defaults to `"https://imgloc.com/api/1/upload"`.
+    - `"apiToken"`: Your API key.
   - `"service": "lsky"`  
     Uploading to a self-hosted Lsky Pro instance (https://github.com/lsky-org/lsky-pro). See their documentation for installation and API key configs.  
-    - `"apiUrl": ` Base URL of the API, to the `/upload` endpoint. Should be similar to `"https://xxxxxx.xxx/api/v1/upload"`.
-    - `"apiToken": ` Your API key. Should be similar to `"1|XxxxxxXxxxxxXxx"`.
-    - `"albumId": ` The ID of the album to put the image into. Optional.
-    - `"strategyId": ` The ID of storage strategy to use. Optional.
+    - `"apiUrl"`: Base URL of the API, to the `/upload` endpoint. Should be similar to `"https://xxxxxx.xxx/api/v1/upload"`.
+    - `"apiToken"`: Your API key. Should be similar to `"1|XxxxxxXxxxxxXxx"`.
+    - `"albumId"`: The ID of the album to put the image into. Optional.
+    - `"strategyId"`: The ID of storage strategy to use. Optional.
  
 
 ## Marker Comment Types Permission
